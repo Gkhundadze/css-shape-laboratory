@@ -189,9 +189,37 @@ Repeating radial gradient logic:
 
 
 .right {
-    width: 640px;
-    height: 360px;
+    --width:640px;
+    --height:360px;
+    display: flex;
+    align-items: center;
+    width: var(--width);
+    height: var(--height);
     background-color: #3563E9;
     background-image: url(rectangle.svg);
-    background-size: 75px;
+    background-size: 90px 120px;
+    background-position-x: -25px;
+    /* animation:horizontal-move 3s infinite ease-in-out;
+    animation-fill-mode: both; */
+    &::after {
+      content: "";
+      background-color: inherit;
+      background-image: inherit;
+      background-size: inherit;
+      background-position-x: 20px;
+      width: inherit;
+      height: calc(var(--height) / 3);
+      display: inline-block;
+      
+    }
 }
+/* 
+@keyframes horizontal-move {
+    0%{
+      background-position-x: 20px;
+    }
+    100% {
+      background-position-x: 100px;
+    }
+    
+} */
